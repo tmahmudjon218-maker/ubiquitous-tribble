@@ -1,0 +1,319 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sening Yordamching</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one centered column, one screen per step, thin progress line on top. Calm teal palette, a slow breathing halo as the single motion motif. */
+:root {
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --fg: #172628;
+  --muted: #566a6a;
+  --line: #cfdcd8;
+  --accent: #2b7a74;
+  --accent-fg: #ffffff;
+  --accent-soft: #d9ebe7;
+  --shadow: rgba(23, 38, 40, 0.10);
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a1c;
+    --surface: #152427;
+    --fg: #e5eeec;
+    --muted: #97adab;
+    --line: #264043;
+    --accent: #6fc4ba;
+    --accent-fg: #0a1819;
+    --accent-soft: #1c3a3b;
+    --shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a1c;
+  --surface: #152427;
+  --fg: #e5eeec;
+  --muted: #97adab;
+  --line: #264043;
+  --accent: #6fc4ba;
+  --accent-fg: #0a1819;
+  --accent-soft: #1c3a3b;
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.app {
+  max-width: 560px;
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 28px; }
+.brand { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.45s ease; }
+
+.stage { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.step { display: flex; flex-direction: column; gap: 20px; animation: rise 0.5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  outline: none;
+}
+p { margin: 0; color: var(--muted); max-width: 60ch; text-wrap: pretty; }
+.lead { font-size: 17px; }
+.small { font-size: 14px; }
+
+.halo { width: 64px; height: 64px; position: relative; margin-bottom: 4px; }
+.halo::before, .halo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.halo::before { background: var(--accent-soft); animation: breathe 5s ease-in-out infinite; }
+.halo::after { inset: 18px; background: var(--accent); }
+@keyframes breathe { 0%, 100% { transform: scale(0.8); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  font: inherit; font-weight: 600; color: var(--fg); text-align: left;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; cursor: pointer; min-height: 52px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.opt:hover { border-color: var(--accent); }
+.opt:active { transform: scale(0.99); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+.scale { display: flex; gap: 10px; }
+.scale .opt { flex: 1; text-align: center; padding: 14px 0; font-variant-numeric: tabular-nums; font-size: 18px; }
+.ends { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 50px; padding: 0 26px;
+  border-radius: 999px; border: 1.5px solid var(--accent);
+  background: var(--accent); color: var(--accent-fg);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { box-shadow: 0 6px 18px var(--shadow); }
+.btn:active { transform: scale(0.98); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); box-shadow: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.dark { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; align-items: flex-end; justify-content: center;
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px)); animation: fadeDark 1.6s ease both; }
+@keyframes fadeDark { from { opacity: 0; } to { opacity: 1; } }
+.dark-done { font: inherit; font-size: 14px; color: #6d7776; background: transparent; border: 1px solid #2a3231; border-radius: 999px; padding: 10px 22px; cursor: pointer; }
+.dark-done:hover { color: #aab5b3; border-color: #4a5553; }
+.dark-done:focus-visible { outline: 2px solid #6d7776; outline-offset: 3px; }
+.frame {
+  width: min(88vw, 380px); aspect-ratio: 1; max-width: 100%;
+  border-radius: 50%; overflow: hidden; align-self: center;
+  background: var(--surface); border: 4px solid var(--accent-soft);
+  box-shadow: 0 14px 40px var(--shadow);
+}
+.frame video, .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame video { transform: scaleX(-1); }
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.on { opacity: 1; transform: none; }
+.reveal h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.25; text-wrap: balance; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step, .halo::before { animation: none; }
+  .reveal, .bar > i { transition: none; }
+  .dark { animation: none; }
+}
+</style>
+
+<div class="app">
+  <div class="top">
+    <span class="brand">Sening yordamching</span>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+(function () {
+  var Q = [
+    { q: "Hayot seni qiynab qoʻydimi?", hint: "Shoshilma. Ichingdan chiqqan javobni tanla.",
+      opts: ["Ha, juda qattiq", "Baʼzan shunday his qilaman", "Unchalik emas", "Aytish qiyin"] },
+    { q: "Hayotda nima seni eng koʻp tashvishga soladi?", hint: "Eng ogʻir turgan bittasini tanla.",
+      opts: ["Kelajak va noaniqlik", "Oʻqish yoki ish", "Oila va yaqinlar", "Yolgʻizlik", "Pul masalasi", "Oʻzimga ishonchsizlik"] },
+    { q: "Bu tuygʻu qancha vaqtdan beri bor?", hint: "",
+      opts: ["Bir necha kundan beri", "Bir necha haftadan beri", "Bir necha oydan beri", "Uzoq vaqtdan beri"] },
+    { q: "Oxirgi paytlarda uyqu va kayfiyating qanday?", hint: "",
+      opts: ["Yaxshi", "Oʻrtacha", "Yomonlashgan", "Uxlay olmayapman"] },
+    { q: "Qiyin paytda kimga suyanasan?", hint: "",
+      opts: ["Oilamga", "Doʻstimga", "Eʼtiqodimga", "Odatda oʻzim hal qilaman", "Hech kimga"] },
+    { q: "Hozir oʻzingni qanday his qilyapsan?", hint: "1 — juda charchagan, 5 — tinch va quvvatli.",
+      scale: true, lo: "Juda charchagan", hi: "Tinch va quvvatli" }
+  ];
+  var N = Q.length;               // 6 questions
+  var BRIDGE = N + 1, CAM = N + 2, END = N + 3;
+  var step = 0, answers = [], stream = null, photoUrl = null, timer = null;
+
+  var stage = document.getElementById("stage");
+  var fill = document.getElementById("fill");
+  var count = document.getElementById("count");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === "class") e.className = v;
+      else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kid = arguments[i];
+      if (kid == null) continue;
+      e.append(kid.nodeType ? kid : document.createTextNode(kid));
+    }
+    return e;
+  }
+
+  function stopCam() {
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    if (photoUrl) { try { URL.revokeObjectURL(photoUrl); } catch (e) {} photoUrl = null; }
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+
+  function go(n) {
+    stopCam();
+    step = n;
+    render();
+  }
+
+  function progress() {
+    var inQ = step >= 1 && step <= N;
+    count.textContent = inQ ? step + " / " + N : "";
+    var pct = step === 0 ? 0 : Math.min(100, Math.round((Math.min(step, N + 1) / (N + 1)) * 100));
+    if (step >= CAM) pct = 100;
+    fill.style.width = pct + "%";
+  }
+
+  function render() {
+    progress();
+    var el;
+    if (step === 0) el = intro();
+    else if (step <= N) el = question(step - 1);
+    else if (step === BRIDGE) el = bridge();
+    else if (step === CAM) el = camera();
+    else el = finish();
+    stage.replaceChildren(el);
+    var t = el.querySelector("h1");
+    if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function intro() {
+    return h("section", { class: "step" },
+      h("div", { class: "halo", "aria-hidden": "true" }),
+      h("h1", { tabindex: "-1" }, "Bir daqiqa oʻzing uchun."),
+      h("p", { class: "lead" }, "6 ta qisqa savol beraman. Toʻgʻri yoki notoʻgʻri javob yoʻq, faqat sening his-tuygʻuying bor. Oxirida senga bir narsani koʻrsataman."),
+      h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: function () { go(1); } }, "Boshlash")),
+      h("p", { class: "small" }, "Oxirida ekran qorayadi.")
+    );
+  }
+
+  function question(i) {
+    var d = Q[i];
+    var box = h("section", { class: "step" },
+      h("h1", { tabindex: "-1" }, d.q),
+      d.hint ? h("p", {}, d.hint) : null
+    );
+    var list;
+    function pick(val, btn) {
+      answers[i] = val;
+      Array.prototype.forEach.call(list.children, function (c) { c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
+      setTimeout(function () { go(step + 1); }, reduce ? 0 : 260);
+    }
+    if (d.scale) {
+      list = h("div", { class: "scale" });
+      for (var s = 1; s <= 5; s++) {
+        (function (s) {
+          var b = h("button", { class: "opt", type: "button", "aria-pressed": answers[i] === String(s) ? "true" : "false", "aria-label": s + " dan 5" }, String(s));
+          b.addEventListener("click", function () { pick(String(s), b); });
+          list.append(b);
+        })(s);
+      }
+      box.append(list, h("div", { class: "ends" }, h("span", {}, d.lo), h("span", {}, d.hi)));
+    } else {
+      list = h("div", { class: "opts" });
+      d.opts.forEach(function (o) {
+        var b = h("button", { class: "opt", type: "button", "aria-pressed": answers[i] === o ? "true" : "false" }, o);
+        b.addEventListener("click", function () { pick(o, b); });
+        list.append(b);
+      });
+      box.append(list);
+    }
+    box.append(h("div", { class: "row" }, h("button", { class: "btn ghost", type: "button", onclick: function () { go(step - 1); } }, "Orqaga")));
+    return box;
+  }
+
+  function bridge() {
+    var worry = answers[1];
+    var line = worry
+      ? "“" + worry + "” seni bezovta qilayotgani sen zaif ekaningni bildirmaydi. Koʻp narsani yelkangda olib yurganingni bildiradi."
+      : "Bu savollarga javob berish oson boʻlmagan boʻlishi mumkin. Rahmat, ochiq boʻlganing uchun.";
+    return h("section", { class: "step" },
+      h("div", { class: "halo", "aria-hidden": "true" }),
+      h("h1", { tabindex: "-1" }, "Sen bu yoʻlda yolgʻiz emassan."),
+      h("p", { class: "lead" }, line),
+      h("p", { class: "lead" }, "Bu dunyoda qiyinchiliklarni yengishda senga yordam beradigan biri bor. U kimligini hozir senga koʻrsataman."),
+      h("div", { class: "row" },
+        h("button", { class: "btn", type: "button", onclick: function () { go(CAM); } }, "Boshlash"),
+        h("button", { class: "btn ghost", type: "button", onclick: function () { go(step - 1); } }, "Orqaga"))
+    );
+  }
+
+  function camera() {
+    var done = h("button", { class: "dark-done", type: "button", onclick: function () { go(END); } }, "Yakunlash");
+    done.hidden = true;
+    timer = setTimeout(function () { done.hidden = false; }, reduce ? 0 : 8000);
+    return h("section", { class: "dark", "aria-label": "Qorongʻu ekran" }, done);
+  }
+
+  function finish() {
+    return h("section", { class: "step" },
+      h("div", { class: "halo", "aria-hidden": "true" }),
+      h("h1", { tabindex: "-1" }, "Hammasi tugadi."),
+      h("p", { class: "lead" }, "Ochiq javob berganing uchun rahmat. Javoblaring hech qayerga yuborilmadi, faqat sening qurilmangda qoldi."),
+      h("p", { class: "small" }, "Agar oʻzingni juda ogʻir his qilsang, yaqin odamingga yoki psixolog mutaxassisga murojaat qilishdan tortinma."),
+      h("div", { class: "row" }, h("button", { class: "btn ghost", type: "button", onclick: function () { answers = []; go(0); } }, "Qaytadan boshlash"))
+    );
+  }
+
+  window.addEventListener("pagehide", stopCam);
+  render();
+})();
+</script>
+
+</body></html>
